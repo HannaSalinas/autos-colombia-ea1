@@ -1,18 +1,31 @@
-# Autos Colombia — EA1, Iteración 1: entrada y salida de vehículos
+# Autos Colombia: sistema web para un parqueadero
 
-Proyecto del curso **Ingeniería de Software (IU Digital)**. Sistema para el parqueadero
-"Autos Colombia": clientes con mensualidad por vehículo, entrada con asignación automática
-de celda, salida con tiempo de permanencia, corrección de celda, novedades, reporte de
-ocupación e historial. Desde la Iteración 2: ingreso con roles y gestión de cuentas y celdas.
-Desde la Iteración 3: tarifas, registro de clientes y pagos de mensualidad con resumen,
-comprobante, anulación y resumen de recaudo.
+> **En resumen.** Aplicación web para la portería de un parqueadero: registra la entrada y la
+> salida de vehículos, asigna la celda automáticamente, controla las mensualidades y los pagos
+> y genera reportes de ocupación e historial. Tiene dos roles (Administrador y Operador) y todo
+> se levanta con un solo comando de Docker Compose.
+>
+> - **Backend:** API REST en FastAPI con capas (routers, schemas, services, dominio), SQLAlchemy,
+>   11 migraciones de Alembic y PostgreSQL 17.
+> - **Frontend:** Angular 22 servido por nginx, que también reenvía las llamadas a la API.
+> - **Calidad:** 758 pruebas de backend contra PostgreSQL real (incluidas pruebas de concurrencia
+>   entre dos porterías) y 159 de frontend.
+> - **Alcance:** 3 iteraciones y 33 historias de usuario (HU-01 a HU-33).
+>
+> **Proyecto académico individual** del curso Ingeniería de Software de la Institución
+> Universitaria Digital de Antioquia (IU Digital), hecho por **Hanna Salinas** sobre una base
+> del profesor **Reinaldo Rojas** (<https://github.com/ReinaldoRojas/AutosColombia>). En
+> [Crédito](#crédito-qué-viene-del-profesor-y-qué-agregué) está el detalle de qué es suyo y qué
+> es mío. El repositorio no tiene licencia de código abierto porque la base del profesor no la
+> tiene; si quieres reutilizar el código, pide permiso primero.
 
-- **Backend:** Python 3.12 · FastAPI · SQLAlchemy · Alembic · PostgreSQL 17.
-- **Frontend:** Angular 22 · TypeScript, servido por nginx.
-- **Todo se levanta con un solo comando** usando Docker Compose.
+## Descripción
 
-> **Basado en el proyecto del profesor Reinaldo Rojas**
-> (<https://github.com/ReinaldoRojas/AutosColombia>). Ver [Crédito](#crédito-qué-viene-del-profesor-y-qué-agregamos).
+Sistema para el parqueadero "Autos Colombia": clientes con mensualidad por vehículo, entrada
+con asignación automática de celda, salida con tiempo de permanencia, corrección de celda,
+novedades, reporte de ocupación e historial (Iteración 1). Desde la Iteración 2: ingreso con
+roles y gestión de cuentas y celdas. Desde la Iteración 3: tarifas, registro de clientes y pagos
+de mensualidad con resumen, comprobante, anulación y resumen de recaudo.
 
 ## Contenido
 
@@ -28,7 +41,7 @@ comprobante, anulación y resumen de recaudo.
 10. [Pruebas](#pruebas)
 11. [Arquitectura y estructura](#arquitectura-y-estructura)
 12. [Instalación sin Docker](#instalación-sin-docker)
-13. [Crédito: qué viene del profesor y qué agregamos](#crédito-qué-viene-del-profesor-y-qué-agregamos)
+13. [Crédito: qué viene del profesor y qué agregué](#crédito-qué-viene-del-profesor-y-qué-agregué)
 14. [Decisiones y supuestos](#decisiones-y-supuestos)
 
 ## Inicio rápido
@@ -1057,35 +1070,35 @@ Persistencia   backend/app/models.py         SQLAlchemy + restricciones; migraci
 
 ```text
 AutosColombia/
-├── docker-compose.yml          # (nuestro) db, backend, frontend, db-test, backend-tests
-├── .env.example                # (nuestro) plantilla de credenciales: cp .env.example .env
+├── docker-compose.yml          # (propio) db, backend, frontend, db-test, backend-tests
+├── .env.example                # (propio) plantilla de credenciales: cp .env.example .env
 ├── AGENTS.md                   # (profesor) guía original para Windows
 ├── docs/README-profesor.md     # (profesor) README original sin cambios
-├── docs/modelo_fisico.sql      # (nuestro) esquema real exportado con pg_dump
-├── docs/diccionario_datos.md   # (nuestro) tablas, columnas, tipos, llaves y restricciones
-├── docs/evidencias/rnf19.md    # (nuestro) evidencia de RNF-19 (y rnf19.csv con los datos crudos)
-├── scripts/medir_rnf19.py      # (nuestro) medición automática de RNF-19
-├── docs/evidencias/rnf20/      # (nuestro) capturas de RNF-20 por navegador y reporte.md
-├── docs/evidencias/rnf25.md    # (nuestro) evidencia de RNF-25 (y rnf25.csv) · Iteración 3
-├── scripts/medir_rnf25.py      # (nuestro) medición automática de RNF-25 · Iteración 3
-├── docs/evidencias/rnf26/      # (nuestro) capturas de RNF-26 por navegador y reporte.md · Iteración 3
-├── e2e/                        # (nuestro) recorridos de RNF-20 y RNF-26 con Playwright en Docker
-├── e2e/plan3/, scripts/ejecutar_plan_pruebas_ea3.sh  # (nuestro) ejecución del plan PP-03 · Iteración 3
-├── docs/pruebas/evidencias-ea3/, reporte-ea3.md     # (nuestro) evidencias y reporte del PP-03 · Iteración 3
+├── docs/modelo_fisico.sql      # (propio) esquema real exportado con pg_dump
+├── docs/diccionario_datos.md   # (propio) tablas, columnas, tipos, llaves y restricciones
+├── docs/evidencias/rnf19.md    # (propio) evidencia de RNF-19 (y rnf19.csv con los datos crudos)
+├── scripts/medir_rnf19.py      # (propio) medición automática de RNF-19
+├── docs/evidencias/rnf20/      # (propio) capturas de RNF-20 por navegador y reporte.md
+├── docs/evidencias/rnf25.md    # (propio) evidencia de RNF-25 (y rnf25.csv) · Iteración 3
+├── scripts/medir_rnf25.py      # (propio) medición automática de RNF-25 · Iteración 3
+├── docs/evidencias/rnf26/      # (propio) capturas de RNF-26 por navegador y reporte.md · Iteración 3
+├── e2e/                        # (propio) recorridos de RNF-20 y RNF-26 con Playwright en Docker
+├── e2e/plan3/, scripts/ejecutar_plan_pruebas_ea3.sh  # (propio) ejecución del plan PP-03 · Iteración 3
+├── docs/pruebas/evidencias-ea3/, reporte-ea3.md     # (propio) evidencias y reporte del PP-03 · Iteración 3
 ├── backend/
-│   ├── Dockerfile              # (nuestro) migra, carga semillas e inicia la API
+│   ├── Dockerfile              # (propio) migra, carga semillas e inicia la API
 │   ├── app/
-│   │   ├── domain/reglas.py    # (nuestro) reglas de negocio puras
-│   │   ├── domain/pagos.py     # (nuestro) reglas de pagos, tarifas y clientes (Iteración 3)
-│   │   ├── models.py           # (profesor + nuestro) Cliente, Mensualidad, CorreccionCelda, Novedad
+│   │   ├── domain/reglas.py    # (propio) reglas de negocio puras
+│   │   ├── domain/pagos.py     # (propio) reglas de pagos, tarifas y clientes (Iteración 3)
+│   │   ├── models.py           # (profesor + propio) Cliente, Mensualidad, CorreccionCelda, Novedad
 │   │   ├── schemas/ services/ routers/
-│   │   ├── seed.py             # (nuestro) semillas
-│   │   └── demo.py             # (nuestro) datos de demostración opcionales
-│   ├── migrations/versions/    # 0001–0002 del profesor; 0003–0011 nuestras
+│   │   ├── seed.py             # (propio) semillas
+│   │   └── demo.py             # (propio) datos de demostración opcionales
+│   ├── migrations/versions/    # 0001–0002 del profesor; 0003–0011 propias
 │   └── tests/
 └── frontend/
-    ├── Dockerfile              # (nuestro) compila Angular y lo sirve con nginx
-    ├── nginx/default.conf      # (nuestro) proxy de la API dentro de Docker
+    ├── Dockerfile              # (propio) compila Angular y lo sirve con nginx
+    ├── nginx/default.conf      # (propio) proxy de la API dentro de Docker
     └── src/app/                # control-acceso, …, celdas, cuentas; Iteración 3: pagos, consulta-pagos, pago-detalle, comprobante, tarifas, clientes, recaudo
 ```
 
@@ -1101,15 +1114,15 @@ es `/registrar-pago` y no `/pagos`, que es un prefijo de la API (Iteración 3).
 | --- | --- | --- |
 | 0001 | Profesor | `vehiculo`, `celda`, `operador` |
 | 0002 | Profesor | `estancia` con índices únicos de estancias abiertas |
-| 0003 | Nuestra | `cliente`, `mensualidad`, `vehiculo.cliente_id`, CHECK de placa según tipo y modelo ≥ 1900 |
-| 0004 | Nuestra | `celda.tipo` MOTO o CARRO (`NOT VALID`) y `celda.disponible_desde` |
-| 0005 | Nuestra | `correccion_celda` y `novedad` |
-| 0006 | Nuestra (Iteración 2) | `cuenta_usuario` (usuario único sin distinguir mayúsculas, hash bcrypt de costo ≥ 12, rol, estado) y `auditoria_cuenta`; `operador.telefono` opcional; nombre de 3 a 80 (`NOT VALID`) |
-| 0007 | Nuestra (Iteración 2) | `celda.ubicacion` y `celda.habilitada`, formato del código según el tipo (`NOT VALID`), único `upper(codigo)`, índices de historial y `auditoria_celda` |
-| 0008 | Nuestra (Iteración 2) | Valida en toda la tabla `ck_celda_tipo` y `ck_celda_codigo_formato` si todas las celdas los cumplen; si no, los deja `NOT VALID` y avisa qué códigos fallan |
-| 0009 | Nuestra (Iteración 3) | `cliente.tipo_documento` (los existentes quedan en CC), `registrado_en` y `registrado_por_cuenta_id`; único por tipo y número sin distinguir mayúsculas; CHECK de documento, nombre y teléfono (`NOT VALID`); tabla `tarifa` con trigger que impide editarla o borrarla |
-| 0010 | Nuestra (Iteración 3) | Tabla `pago` (comprobante por secuencia, FK compuesta a la tarifa, monto = valor × meses, referencia según el método, anulación una sola vez con trigger); `mensualidad.pago_id` y `pago_estado` (copia mantenida con `ON UPDATE CASCADE`); exclusión parcial de periodos pagados y no anulados (`btree_gist`); avisa las superposiciones antiguas sin modificarlas |
-| 0011 | Nuestra (Iteración 3) | Valida los CHECK de cliente de la 0009 si todos los clientes los cumplen; si no, los deja `NOT VALID` y avisa con los ids |
+| 0003 | Propia | `cliente`, `mensualidad`, `vehiculo.cliente_id`, CHECK de placa según tipo y modelo ≥ 1900 |
+| 0004 | Propia | `celda.tipo` MOTO o CARRO (`NOT VALID`) y `celda.disponible_desde` |
+| 0005 | Propia | `correccion_celda` y `novedad` |
+| 0006 | Propia (Iteración 2) | `cuenta_usuario` (usuario único sin distinguir mayúsculas, hash bcrypt de costo ≥ 12, rol, estado) y `auditoria_cuenta`; `operador.telefono` opcional; nombre de 3 a 80 (`NOT VALID`) |
+| 0007 | Propia (Iteración 2) | `celda.ubicacion` y `celda.habilitada`, formato del código según el tipo (`NOT VALID`), único `upper(codigo)`, índices de historial y `auditoria_celda` |
+| 0008 | Propia (Iteración 2) | Valida en toda la tabla `ck_celda_tipo` y `ck_celda_codigo_formato` si todas las celdas los cumplen; si no, los deja `NOT VALID` y avisa qué códigos fallan |
+| 0009 | Propia (Iteración 3) | `cliente.tipo_documento` (los existentes quedan en CC), `registrado_en` y `registrado_por_cuenta_id`; único por tipo y número sin distinguir mayúsculas; CHECK de documento, nombre y teléfono (`NOT VALID`); tabla `tarifa` con trigger que impide editarla o borrarla |
+| 0010 | Propia (Iteración 3) | Tabla `pago` (comprobante por secuencia, FK compuesta a la tarifa, monto = valor × meses, referencia según el método, anulación una sola vez con trigger); `mensualidad.pago_id` y `pago_estado` (copia mantenida con `ON UPDATE CASCADE`); exclusión parcial de periodos pagados y no anulados (`btree_gist`); avisa las superposiciones antiguas sin modificarlas |
+| 0011 | Propia (Iteración 3) | Valida los CHECK de cliente de la 0009 si todos los clientes los cumplen; si no, los deja `NOT VALID` y avisa con los ids |
 
 No se modificó ninguna migración existente. Las migraciones 0006 y 0007 se aplican sobre una
 base con datos de la EA1 sin perder la autoría de las estancias, correcciones y novedades (lo
@@ -1122,7 +1135,7 @@ la semilla que se tocan (`test_migraciones_ea3_postgres.py`). El esquema resulta
 ## Instalación sin Docker
 
 Verificado con Python 3.12.3 y Node 22.23.3 / npm 10.9.9. El proyecto del profesor indica
-Python 3.13 y Node 24. Comprobamos que también funciona con Python 3.12 (todas las
+Python 3.13 y Node 24. Comprobé que también funciona con Python 3.12 (todas las
 dependencias se instalan y pasan las pruebas) y con Node 22 (Angular 22 acepta
 `^22.22.3 || ^24.15.0`).
 
@@ -1165,10 +1178,10 @@ npm test -- --watch=false
 npm run build
 ```
 
-## Crédito: qué viene del profesor y qué agregamos
+## Crédito: qué viene del profesor y qué agregué
 
 Este proyecto **parte de la solución base publicada por el profesor Reinaldo Rojas** en
-<https://github.com/ReinaldoRojas/AutosColombia>. Conservamos su historial de git (los dos
+<https://github.com/ReinaldoRojas/AutosColombia>. Conservé su historial de git (los dos
 primeros commits son suyos) y su código. Su README original, escrito para
 Windows/PowerShell, está **sin cambios** en [docs/README-profesor.md](docs/README-profesor.md),
 y su guía `AGENTS.md` también se conserva.
@@ -1176,11 +1189,11 @@ y su guía `AGENTS.md` también se conserva.
 | Origen | Contenido |
 | --- | --- |
 | **Profesor** | Estructura por capas (routers, schemas, services, models), configuración y conexión a PostgreSQL, modelos `Vehiculo`, `Celda`, `Operador` y `Estancia`, migraciones `0001` y `0002` (con los índices únicos de estancias abiertas), CRUD de vehículos, celdas y operadores, entrada, salida y consulta de estancias, pantallas Angular (Inicio, Vehículos, Celdas, Operadores —eliminada en la Iteración 2—, Control de acceso) y sus pruebas, incluida la técnica de pruebas de concurrencia con barreras. |
-| **Nuestro** · Fase 0 | Adaptación a Linux, Dockerfiles, nginx, `docker-compose.yml` con base de pruebas desechable y este README. |
-| **Nuestro** · Fase 1 | Capa de dominio, `Cliente` y `Mensualidad` (migración 0003), cliente obligatorio, validaciones de placa y modelo, API de clientes y mensualidades, semillas, selector de cliente y estado de mensualidad en Vehículos. |
-| **Nuestro** · Fase 2 | Celdas MOTO o CARRO con `disponible_desde` (0004), asignación automática, mensualidad vigente al entrar, permanencia, 80 celdas y 2 operadores, Control de acceso sin selector de celda, pruebas de concurrencia del contrato nuevo. |
-| **Nuestro** · Fase 3 | Corrección de celda y novedades (0005), componente `estancia-acciones`, prueba de correcciones simultáneas. |
-| **Nuestro** · Fase 4 | Reporte de ocupación, historial filtrable, pantallas Ocupación e Historial, bloqueo del cambio de tipo de una celda ocupada, datos de demostración. |
+| **Propio** · Fase 0 | Adaptación a Linux, Dockerfiles, nginx, `docker-compose.yml` con base de pruebas desechable y este README. |
+| **Propio** · Fase 1 | Capa de dominio, `Cliente` y `Mensualidad` (migración 0003), cliente obligatorio, validaciones de placa y modelo, API de clientes y mensualidades, semillas, selector de cliente y estado de mensualidad en Vehículos. |
+| **Propio** · Fase 2 | Celdas MOTO o CARRO con `disponible_desde` (0004), asignación automática, mensualidad vigente al entrar, permanencia, 80 celdas y 2 operadores, Control de acceso sin selector de celda, pruebas de concurrencia del contrato nuevo. |
+| **Propio** · Fase 3 | Corrección de celda y novedades (0005), componente `estancia-acciones`, prueba de correcciones simultáneas. |
+| **Propio** · Fase 4 | Reporte de ocupación, historial filtrable, pantallas Ocupación e Historial, bloqueo del cambio de tipo de una celda ocupada, datos de demostración. |
 
 ### Cambios a archivos del profesor
 
